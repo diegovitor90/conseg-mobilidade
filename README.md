@@ -1,325 +1,214 @@
-# COSEG Mobilidade
+# COSEG Mobilidade (COSEG Mobility)
 
-Sistema acadêmico de gestão de mobilidade e reservas de veículos, desenvolvido em Python e Django. O projeto foi construído para centralizar o cadastro e a administração de veículos, motoristas e reservas, aplicando regras de negócio para disponibilidade, capacidade, datas e conflitos de horários.
+English | [Português](README.pt-BR.md)
 
-> Primeira entrega técnica do PBL 2 da disciplina de Programação para Web — Engenharia de Software, UNDB.
+Academic system for managing mobility and vehicle bookings, built with Python and Django. It centralises the registration and administration of vehicles, drivers and bookings, and applies business rules for availability, capacity, dates and schedule conflicts.
 
-## Visão geral
+> First technical delivery of PBL 2 (project-based learning) for the Web Programming course, Software Engineering, UNDB.
 
-Processos de reserva de veículos podem gerar conflitos de horário, alocação acima da capacidade, registros inconsistentes e perda de histórico quando não há uma gestão centralizada.
+## Overview
 
-O **COSEG Mobilidade** é uma aplicação web que organiza esse processo. Nesta versão, o foco está no CRUD próprio de veículos e na base de domínio necessária para as próximas etapas de reservas e motoristas.
+Vehicle booking can lead to schedule conflicts, vehicles assigned beyond their capacity, inconsistent records and lost history when nothing is managed centrally.
 
-## Principais entregas
+**COSEG Mobilidade** is a web application that organises this process. This version focuses on a custom vehicle CRUD and on the domain foundation needed for the next steps with bookings and drivers.
 
-- CRUD de veículos fora do Django Admin:
-  - Cadastro
-  - Listagem
-  - Pesquisa
-  - Filtros
-  - Paginação
-  - Consulta de detalhes
-  - Edição
-  - Desativação e reativação
-  - Exclusão protegida
-- Modelagem de dados para `Veiculo`, `Motorista` e `Reserva`
-- Regras de negócio implementadas no domínio da aplicação
-- Login e permissões por operação
-- Formulários protegidos com CSRF, validação por campo e mensagens de sucesso
-- Interface responsiva com HTML semântico, Tailwind CSS e JavaScript
-- Administração dos três modelos pelo Django Admin
-- 50 testes automatizados de models, forms, views, permissões e integração
-- Comando opcional para popular uma frota didática com 8 veículos leves e 2 coletivos
+## Main deliverables
 
-## Evolução do projeto
+- Vehicle CRUD outside Django Admin: create, list, search, filter, paginate, view details, edit, deactivate, reactivate and protected delete
+- Data models for `Veiculo` (vehicle), `Motorista` (driver) and `Reserva` (booking)
+- Business rules implemented in the application domain
+- Login and permissions for each operation
+- Forms with CSRF protection, field validation and success messages
+- Responsive interface with semantic HTML, Tailwind CSS and JavaScript
+- Administration of the three models in Django Admin
+- 51 automated tests for models, forms, views, permissions and integration
+- Optional command that creates a teaching fleet of 8 light vehicles and 2 minibuses
 
-O COSEG Mobilidade evoluiu de uma primeira versão funcional baseada no Django Admin para uma interface própria de gestão operacional da frota, mantendo a integração com o backend, autenticação e regras de negócio do Django.
+## How the project evolved
 
-### Versão 1.0 — Base funcional no Django Admin
+### Version 1.0: working base in Django Admin
 
-A primeira entrega estruturou as entidades de veículos, motoristas e reservas, utilizando o Django Admin para administrar os dados e validar o fluxo inicial do sistema.
+The first delivery structured vehicles, drivers and bookings, using Django Admin to manage data and validate the initial flow.
 
-- Cadastro e edição de veículos
-- Registro inicial de reservas
-- Administração de dados pelo Django Admin
-- Estruturação da base de dados e das entidades do domínio
-
-| Cadastro de reserva | Edição de veículo |
+| Booking form | Vehicle editing |
 |---|---|
-| ![Cadastro de reserva na versão 1.0]([docs/images/v1-admin-reservas.jpg](https://github.com/diegovitor90/conseg-mobilidade/blob/main/docs/v1-admin-reservas.png)) | ![Edição de veículo na versão 1.0]([[docs/images/v1-admin-veiculo.jpg](https://github.com/diegovitor90/conseg-mobilidade/blob/main/docs/v1-admin-reservas.png)](https://github.com/diegovitor90/conseg-mobilidade/blob/main/docs/v1-admin-veiculo.png)) |
+| ![Booking form in version 1.0](docs/v1-admin-reservas.png) | ![Vehicle editing in version 1.0](docs/v1-admin-veiculo.png) |
 
-### Versão 2.0 — Interface própria de gestão da frota
+### Version 2.0: custom fleet management interface
 
-A segunda versão introduziu uma interface própria voltada à operação, com identidade visual, autenticação integrada e melhor experiência de uso para gestão de veículos.
+The second version added an interface designed for daily operation, with its own visual identity, integrated login and better vehicle management.
 
-- Tela de login institucional integrada ao Django
-- Listagem de veículos com pesquisa, filtros e paginação
-- Visualização de categoria, capacidade e situação dos veículos
-- Ações de detalhes e gestão conforme permissões do usuário
-- Interface responsiva com foco em operação e usabilidade
-
-| Login | Gestão de veículos |
+| Login | Vehicle management |
 |---|---|
-| ![Tela de login da versão 2.0]([docs/images/v2-login.jpg](https://github.com/diegovitor90/conseg-mobilidade/blob/main/docs/v2-login.png)) | ![Listagem de veículos da versão 2.0]([docs/images/v2-lista-veiculos.jpg](https://github.com/diegovitor90/conseg-mobilidade/blob/main/docs/v2-lista-veiculos.png)) |
+| ![Login screen in version 2.0](docs/v2-login.png) | ![Vehicle list in version 2.0](docs/v2-lista-veiculos.png) |
 
-| Detalhe de veículo |
+| Vehicle details |
 |---|
-| ![Detalhe e edição de veículo na versão 2.0]([docs/images/v2-detalhe-veiculo.jpg](https://github.com/diegovitor90/conseg-mobilidade/blob/main/docs/v2-detalhe-veiculo.png)) |
+| ![Vehicle details in version 2.0](docs/v2-detalhe-veiculo.png) |
 
-## Tecnologias
+The application interface is in Portuguese.
+
+## Technologies
 
 - Python 3.12+
-- Django 6.1.1
-- Django ORM
+- Django 6.1.1 and Django ORM
 - SQLite
-- HTML5
-- Tailwind CSS 4
-- JavaScript
-- Git e GitHub
+- HTML5, Tailwind CSS 4 and JavaScript
 - Django Test Framework
+- Git and GitHub
 
-## Arquitetura e organização
+## Structure
 
 ```text
 setup/
-├── setup/                         # Configurações e rotas principais do Django
+├── setup/                         # Django settings and main routes
 ├── reservas/
-│   ├── models.py                  # Entidades e regras de negócio
-│   ├── forms.py                   # ModelForm de veículo e formulário de login
-│   ├── views.py                   # CRUD de veículos
-│   ├── tests.py                   # Testes automatizados
-│   ├── templates/                 # Páginas da aplicação
-│   └── static/reservas/           # CSS, JavaScript e ícones
+│   ├── models.py                  # Entities and business rules
+│   ├── forms.py                   # Vehicle ModelForm and login form
+│   ├── views.py                   # Vehicle CRUD
+│   ├── tests.py                   # Automated tests
+│   ├── templates/                 # Application pages
+│   └── static/reservas/           # CSS, JavaScript and icons
 ├── manage.py
-├── package.json                   # Comandos e versão do Tailwind CSS
+├── package.json                   # Commands and Tailwind CSS version
 └── requirements.txt
 
 docs/
-├── IMPLEMENTACAO.md               # Explicação da adaptação técnica
-├── CHECKLIST_PBL2.md              # Próximas etapas do PBL 2
-└── README_PBL1_ORIGINAL.md        # README original preservado
+├── README_PBL1_ORIGINAL.md        # Original README, preserved (Portuguese)
+└── *.png                          # Screenshots
 ```
 
-## Funcionalidades implementadas
+## Authentication and permissions
 
-### Gestão de veículos
+The system uses Django's built-in authentication: login and logout, permission-based access, route protection on the server, hidden actions for users without permission, CSRF protection and explicit confirmation before deactivating or deleting.
 
-A aplicação permite administrar veículos por uma interface própria, sem depender exclusivamente do Django Admin.
+The custom interface does not require `is_staff`. Django Admin requires a staff user with the matching permissions for each model.
 
-- Criar, consultar, editar e excluir veículos
-- Pesquisar por código ou informações do veículo
-- Filtrar e paginar resultados
-- Desativar e reativar veículos sem apagar o histórico
-- Excluir definitivamente apenas veículos sem reservas vinculadas
-- Exibir botões e ações conforme a permissão do usuário
-
-### Autenticação e permissões
-
-O sistema utiliza autenticação nativa do Django.
-
-- Login e logout
-- Controle de acesso por permissões do Django
-- Proteção de rotas no servidor
-- Ocultação de ações não permitidas na interface
-- Proteção CSRF em formulários e operações sensíveis
-- Confirmação explícita para desativação e exclusão
-
-A interface própria não exige que o usuário tenha `is_staff`. O Django Admin exige usuário da equipe e permissões compatíveis com cada model.
-
-### Qualidade e testes
-
-O projeto possui 50 testes automatizados cobrindo:
-
-- Models
-- Forms
-- Views
-- Permissões
-- Integrações
-- Fluxos de CRUD
-- Regras de negócio
-- Proteções de exclusão e desativação
-
-## Regras de negócio
-
-As regras abaixo são aplicadas pelo backend. O JavaScript melhora a experiência da interface, mas não substitui a validação no servidor.
-
-### Veículos
-
-- Veículos leves possuem capacidade de 4 passageiros.
-- Veículos coletivos possuem capacidade de 18 passageiros.
-- A capacidade é calculada pelo model e não é aceita diretamente do navegador.
-- O código do veículo deve ser único.
-- Códigos são salvos em letras maiúsculas e sem espaços nas extremidades.
-- Veículos podem ser desativados sem apagar o histórico.
-- Veículos com reservas vinculadas não podem ser excluídos.
-- A categoria de veículo com reservas não pode ser alterada, preservando a interpretação do histórico.
-- Veículos com reservas em andamento ou futuras não podem ser desativados até que as reservas sejam realocadas.
-
-### Reservas
-
-- A quantidade de passageiros deve estar entre 1 e 18.
-- Uma nova reserva não pode utilizar uma data passada.
-- O horário de retorno deve ser posterior ao horário de saída no mesmo dia.
-- Não pode haver sobreposição de reserva para o mesmo veículo.
-- Não pode haver sobreposição de reserva para o mesmo motorista.
-- Intervalos adjacentes são permitidos.
-- Veículos e motoristas inativos não podem receber novas reservas.
-- A categoria pretendida é uma preferência; a capacidade do veículo efetivamente alocado determina a adequação.
-- Reservas passadas podem ter dados descritivos corrigidos, mas não permitem alteração de data, horários, quantidade de passageiros ou alocação.
-
-## Rotas implementadas
-
-| Rota | Função |
+| Permission | Allowed action |
 |---|---|
-| `/` | Redireciona para a lista de veículos |
-| `/veiculos/` | Lista, pesquisa, filtros e paginação |
-| `/veiculos/novo/` | Cadastro de veículo |
-| `/veiculos/<id>/` | Detalhes do veículo |
-| `/veiculos/<id>/editar/` | Edição e reativação |
-| `/veiculos/<id>/desativar/` | Confirmação e desativação por `POST` |
-| `/veiculos/<id>/excluir/` | Confirmação e exclusão protegida por `POST` |
+| `view_veiculo` | View vehicles |
+| `view_veiculo` + `add_veiculo` | Create vehicles |
+| `view_veiculo` + `change_veiculo` | Edit, deactivate and reactivate vehicles |
+| `view_veiculo` + `delete_veiculo` | Delete vehicles that have no bookings |
+
+A superuser has full access. For other users, set permissions in Django Admin under **Users** or **Groups**.
+
+## Business rules
+
+The backend applies the rules below. JavaScript improves the interface but does not replace server validation.
+
+### Vehicles
+
+- Light vehicles carry 4 passengers and minibuses carry 18.
+- The model calculates capacity; it is never accepted from the browser.
+- The vehicle code must be unique, and is saved in capitals without surrounding spaces.
+- Vehicles can be deactivated without deleting their history.
+- Vehicles with linked bookings cannot be deleted, and their category cannot be changed.
+- Vehicles with current or future bookings cannot be deactivated until those bookings are reassigned.
+
+### Bookings
+
+- The number of passengers must be between 1 and 18.
+- A new booking cannot use a past date.
+- The return time must be later than the departure time on the same day.
+- Bookings for the same vehicle or the same driver cannot overlap. Back-to-back bookings are allowed.
+- Inactive vehicles and drivers cannot receive new bookings.
+- The requested category is a preference; the capacity of the assigned vehicle decides whether it fits.
+- Past bookings can have descriptive data corrected, but not the date, times, number of passengers or assignment.
+
+## Routes
+
+| Route | Purpose |
+|---|---|
+| `/` | Redirects to the vehicle list |
+| `/veiculos/` | List, search, filters and pagination |
+| `/veiculos/novo/` | Create a vehicle |
+| `/veiculos/<id>/` | Vehicle details |
+| `/veiculos/<id>/editar/` | Edit and reactivate |
+| `/veiculos/<id>/desativar/` | Confirm and deactivate by `POST` |
+| `/veiculos/<id>/excluir/` | Confirm and delete, with protection, by `POST` |
 | `/contas/entrar/` | Login |
-| `/contas/sair/` | Logout por `POST` |
-| `/admin/` | Administração dos models |
+| `/contas/sair/` | Logout by `POST` |
+| `/admin/` | Model administration |
 
-Todas as rotas de veículos utilizam o namespace `reservas`.
+Vehicle routes use the `reservas` namespace, for example `reservas:veiculo_lista`.
 
-Exemplo:
+## Running locally
 
-```python
-reservas:veiculo_lista
-```
+You need Python 3.12 or newer and Git. Node.js is only needed to change or rebuild the Tailwind CSS styles.
 
-## Permissões necessárias
-
-O superusuário possui acesso completo.
-
-Para usuários comuns, configure permissões no Django Admin por meio de **Usuários** ou **Grupos**.
-
-| Permissão | Ação permitida |
-|---|---|
-| `view_veiculo` | Consultar veículos |
-| `view_veiculo` + `add_veiculo` | Cadastrar veículos |
-| `view_veiculo` + `change_veiculo` | Editar, desativar e reativar veículos |
-| `view_veiculo` + `delete_veiculo` | Excluir veículos sem reservas vinculadas |
-
-## Como executar localmente
-
-### Pré-requisitos
-
-- Python 3.12 ou superior
-- Git
-- PowerShell, terminal Linux ou macOS
-- Node.js é opcional; necessário apenas para alterar ou recompilar os estilos Tailwind CSS
-
-O projeto foi validado com:
-
-```text
-Python 3.12
-Django 6.1.1
-```
-
-### 1. Clone o repositório
+### 1. Clone and enter the Django folder
 
 ```bash
-git clone [https://github.com/diegovitor90/conseg-mobilidade.git](https://github.com/diegovitor90/conseg-mobilidade.git)
-cd conseg-mobilidade
+git clone https://github.com/diegovitor90/conseg-mobilidade.git
+cd conseg-mobilidade/setup
 ```
 
-### 2. Entre na pasta do projeto Django
+### 2. Create and activate the virtual environment
 
-```bash
-cd setup
-```
-
-### 3. Crie e ative o ambiente virtual
-
-#### Windows — PowerShell
+Windows PowerShell:
 
 ```powershell
 py -m venv venv
 .\venv\Scripts\Activate.ps1
 ```
 
-#### Linux ou macOS
+Linux or macOS:
 
 ```bash
 python3 -m venv venv
 source venv/bin/activate
 ```
 
-### 4. Instale as dependências
+If PowerShell blocks activation, call `.\venv\Scripts\python.exe` directly in the next commands.
+
+### 3. Install the dependencies
 
 ```bash
-python -m pip install -r requirements.txt
+python -m pip install -r requirements.txt django-admin-interface
 ```
 
-### 5. Execute as migrations
+### 4. Prepare the database
 
 ```bash
 python manage.py migrate
-```
-
-### 6. Crie um superusuário
-
-```bash
 python manage.py createsuperuser
 ```
 
-Escolha seu próprio usuário e senha. O repositório não contém contas pré-criadas, banco com dados pessoais ou credenciais reais.
+Choose your own username and password. The repository contains no ready-made accounts, personal data or real credentials.
 
-### 7. Popule a frota didática opcionalmente
+### 5. Create the teaching fleet (optional)
 
 ```bash
 python manage.py popular_frota
 ```
 
-Esse comando cria 8 veículos leves e 2 veículos coletivos para demonstração. Ele pode ser executado novamente sem alterar veículos já existentes.
+This command can be run again without changing existing vehicles.
 
-### 8. Inicie a aplicação
+### 6. Start the application
 
 ```bash
 python manage.py runserver
 ```
 
-Acesse:
-
-- Aplicação: [http://127.0.0.1:8000/veiculos/](http://127.0.0.1:8000/veiculos/)
-- Login: [http://127.0.0.1:8000/contas/entrar/](http://127.0.0.1:8000/contas/entrar/)
-- Administração: [http://127.0.0.1:8000/admin/](http://127.0.0.1:8000/admin/)
-
-### Alternativa se o PowerShell bloquear a ativação
-
-Não é necessário alterar a política de execução. Use diretamente o Python do ambiente virtual:
-
-```powershell
-.\venv\Scripts\python.exe -m pip install -r requirements.txt
-.\venv\Scripts\python.exe manage.py migrate
-.\venv\Scripts\python.exe manage.py createsuperuser
-.\venv\Scripts\python.exe manage.py popular_frota
-.\venv\Scripts\python.exe manage.py runserver
-```
+- Application: `http://127.0.0.1:8000/veiculos/`
+- Login: `http://127.0.0.1:8000/contas/entrar/`
+- Admin: `http://127.0.0.1:8000/admin/`
 
 ## Tailwind CSS
 
-O CSS já está compilado em `app.css`. Portanto, Node.js não é necessário para executar a aplicação.
-
-Use Node.js somente se precisar alterar ou recompilar os estilos:
+The compiled CSS is already in `app.css`. To change the styles:
 
 ```bash
 npm install
 npm run build:css
 ```
 
-Durante ajustes visuais:
+Use `npm run watch:css` while adjusting the design.
 
-```bash
-npm run watch:css
-```
+## Testing
 
-## Como testar
-
-Dentro da pasta `setup/`, com o ambiente virtual ativado:
+Inside `setup/`, with the virtual environment active:
 
 ```bash
 python manage.py check
@@ -327,74 +216,30 @@ python manage.py makemigrations --check --dry-run
 python manage.py test reservas
 ```
 
-As migrations necessárias estão incluídas. Em uma instalação nova, execute apenas:
+## Current limitations and next steps
 
-```bash
-python manage.py migrate
-```
+This is an academic application for local use. Still to be completed:
 
-Não é necessário recriar migrations existentes.
+- Custom CRUD for bookings and for drivers
+- JSON API
+- Final project board and presentation
+- Production deployment
 
-## Limitações atuais e próximos passos
+Before production use, the project would need a managed database such as PostgreSQL, environment variables and its own secret key, `DEBUG = False`, HTTPS, backups, protection against repeated login attempts, logging, and load and concurrency tests.
 
-Esta é uma aplicação acadêmica para execução local e representa a primeira entrega técnica do PBL 2.
+Conflict checks are safe in the current sequential flow. This version does not promise to prevent conflicts when several processes create bookings at the same time, which would need suitable transactions and locking.
 
-Ainda não estão concluídos:
+Avoid creating or changing bookings with `QuerySet.update()`, `bulk_create()` or direct SQL. They do not run `save()` or `full_clean()` and can bypass the domain rules.
 
-- CRUD próprio de reservas
-- CRUD próprio de motoristas
-- API JSON
-- Board final do projeto
-- Apresentação final
-- Deploy em ambiente de produção
+## Academic context
 
-### Considerações para produção
+- **Author:** Diego Vitor Lopes Gonçalves Souza
+- **Programme:** Software Engineering, 5th semester
+- **Institution:** UNDB
+- **Course:** Web Programming
+- **Professor:** Danilo Costa
+- **Term:** 2026.2
 
-Antes de uso operacional em produção, seria necessário implementar e validar:
+## What I learned
 
-- Banco de dados gerenciado, como PostgreSQL
-- Variáveis de ambiente e chave secreta exclusiva
-- `DEBUG = False`
-- HTTPS
-- Estratégia de backup
-- Proteção contra tentativas repetidas de login
-- Observabilidade e logs
-- Estratégia de concorrência e transações para evitar corridas entre reservas simultâneas
-- Testes de carga e concorrência
-
-As validações de conflito são seguras no fluxo sequencial atual. Porém, esta versão não promete impedir conflitos quando múltiplos processos criam reservas simultaneamente. Para esse cenário, seriam necessários mecanismos adequados de transação e bloqueio, conforme o banco de dados escolhido.
-
-Também evite criar ou alterar reservas usando:
-
-```python
-QuerySet.update()
-bulk_create()
-SQL direto
-```
-
-Essas abordagens não executam `save()` ou `full_clean()` e podem contornar regras implementadas no domínio.
-
-## Contexto acadêmico
-
-**Autor:** Diego Vitor Lopes Gonçalves Souza  
-**Curso:** Engenharia de Software — 5º período  
-**Instituição:** Universidade Dom Bosco — UNDB  
-**Disciplina:** Programação para Web  
-**Professor:** Danilo Costa  
-**Período:** 2026.2
-
-## Aprendizados
-
-Neste projeto, apliquei e aprofundei conhecimentos em:
-
-- Desenvolvimento backend com Python e Django
-- Modelagem de dados e Django ORM
-- Operações CRUD
-- Validações no frontend e no backend
-- Regras de negócio
-- Autenticação e autorização
-- Controle de permissões
-- Segurança com CSRF e operações `POST`
-- Testes automatizados
-- Interface responsiva com Tailwind CSS
-- Documentação técnica e organização de projetoProgramação para Web · Prof. Danilo Costa · 2026.2
+Backend development with Python and Django, data modelling, CRUD, frontend and backend validation, business rules, authentication and permissions, CSRF protection, automated tests, responsive interfaces with Tailwind CSS and technical documentation.
